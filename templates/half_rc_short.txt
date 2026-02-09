@@ -1,0 +1,8 @@
+!PRE(10) : !ACT(0, $dst) : !PRE(15) : !ACT(5, $dst)
+!PRE(4) : !ACT(10, $dst) : !PRE(9) : !ACT(15, $dst)
+!PRE(14) : !ACT(4, $dst) : !PRE(3) : !ACT(9, $dst)
+!PRE(8) : !ACT(14, $dst) : !PRE(13) : !ACT(3, $dst)
+!PRE(2) : !ACT(8, $dst) : !PRE(7) : !ACT(13, $dst)
+!PRE(12) : !ACT(2, $dst) : !PRE(1) : !ACT(7, $dst)
+!PRE(6) : !ACT(12, $dst) : !PRE(11) : !ACT(1, $dst)
+!PRE(0) : !ACT(6, $dst) : !PRE(5) : !ACT(11, $dst)

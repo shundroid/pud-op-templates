@@ -1,0 +1,20 @@
+!ACT(0, $row0) : !PRE(9) : !PRE(0) : !ACT(0, $row1)
+!NOP : !ACT(5, $row0) : !PRE(14) : !PRE(5)
+!ACT(5, $row1) : !NOP : !ACT(10, $row0) : !PRE(3)
+!PRE(10) : !ACT(10, $row1) : !NOP : !ACT(15, $row0)
+!PRE(8) : !PRE(15) : !ACT(15, $row1) : !NOP
+!ACT(4, $row0) : !PRE(13) : !PRE(4) : !ACT(4, $row1)
+!NOP : !ACT(9, $row0) : !PRE(2) : !PRE(9)
+!ACT(9, $row1) : !NOP : !ACT(14, $row0) : !PRE(7)
+!PRE(14) : !ACT(14, $row1) : !NOP : !ACT(3, $row0)
+!PRE(12) : !PRE(3) : !ACT(3, $row1) : !NOP
+!ACT(8, $row0) : !PRE(1) : !PRE(8) : !ACT(8, $row1)
+!NOP : !ACT(13, $row0) : !PRE(6) : !PRE(13)
+!ACT(13, $row1) : !NOP : !ACT(2, $row0) : !PRE(11)
+!PRE(2) : !ACT(2, $row1) : !NOP : !ACT(7, $row0)
+!NOP : !PRE(7) : !ACT(7, $row1) : !NOP
+!ACT(12, $row0) : !NOP : !PRE(12) : !ACT(12, $row1)
+!NOP : !ACT(1, $row0) : !NOP : !PRE(1)
+!ACT(1, $row1) : !NOP : !ACT(6, $row0) : !NOP
+!PRE(6) : !ACT(6, $row1) : !NOP : !ACT(11, $row0)
+!NOP : !PRE(11) : !ACT(11, $row1) : !NOP
