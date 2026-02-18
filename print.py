@@ -34,6 +34,9 @@ def mrc(src, dst0, dst1):
 def mrc_hetero(src, dst0, dst1):
     print_file("templates/mrc_hetero.txt", {"src": src, "dst0": dst0, "dst1": dst1})
 
+def mrc_hetero_conservative(src, dst0, dst1):
+    print_file("templates/mrc_hetero_conservative.txt", {"src": src, "dst0": dst0, "dst1": dst1})
+
 def frac(row):
     print_file("templates/frac.txt", {"row": row})
 
@@ -46,17 +49,54 @@ def simra(row0, row1):
 def simra_conservative(row0, row1):
     print_file("templates/simra_conservative.txt", {"row0": row0, "row1": row1})
 
+def rc_conservative(src, dst):
+    print_file("templates/rc_conservative.txt", {"src": src, "dst": dst})
+
 def half_rc(dst):
     print_file("templates/half_rc.txt", {"dst": dst})
+
+def half_rc_conservative(dst):
+    print_file("templates/half_rc_conservative.txt", {"dst": dst})
 
 def half_rc_short(dst):
     print_file("templates/half_rc_short.txt", {"dst": dst})
 
+def half_rc_short_conservative(dst):
+    print_file("templates/half_rc_short_conservative.txt", {"dst": dst})
+
 def pre():
     print_file("templates/pre.txt", {})
 
+def pre_0():
+    print_cmd("!PRE(0)")
+    print_cmd("!NOP")
+    print_cmd("!NOP")
+    print_cmd("!NOP")
+
+def pre_5():
+    print_cmd("!PRE(5)")
+    print_cmd("!NOP")
+    print_cmd("!NOP")
+    print_cmd("!NOP")
+
+def pre_all_safe():
+    for _ in range(4*3):
+        print_cmd("NOP")
+    print_cmd("PRE(ALL)")
+    print_cmd("NOP")
+    print_cmd("NOP")
+    print_cmd("NOP")
+    for _ in range(4*3):
+        print_cmd("NOP")
+
 def read_row(bank, row):
     print_file("templates/read_row.txt", {"bank": str(bank), "row": str(row)})
+
+def act_row(bank, row):
+    print_file("templates/act_row.txt", {"bank": str(bank), "row": str(row)})
+
+def act_16(row):
+    print_file("templates/act_16.txt", {"row": str(row)})
 
 # old
 def old_rc(src, dst):
@@ -163,63 +203,255 @@ def old_fa16():
     old_simra("$r0_1", "$r7_1")
     old_half_rc("$output_sum")
 
-def maj3_only_fa16(debug=False):
+def maj3_only_fa16_conservative(debug=False):
     i = 0
-    mrc_hetero("$input_a", "$r1_0", "$r3_5")
+    mrc_hetero_conservative("$input_a", "$r1_0", "$r3_5")
+    pre_5()
     pre()
-    mrc_hetero("$input_b_or_not_b", "$r2_0", "$r2_4")
+    mrc_hetero_conservative("$input_b_or_not_b", "$r2_0", "$r2_4")
+    pre_5()
     pre()
-    mrc_hetero("$input_c_or_not_c", "$r3_0", "$r3_4")
+    mrc_hetero_conservative("$input_c_or_not_c", "$r3_0", "$r3_4")
+    pre_5()
     pre()
-    mrc_hetero("$input_not_a", "$r3_2", "$r1_3")
+    mrc_hetero_conservative("$input_not_a", "$r3_2", "$r1_3")
+    pre_5()
     pre()
-    mrc_hetero("$input_not_b_or_b", "$r2_1", "$r2_3")
+    mrc_hetero_conservative("$input_not_b_or_b", "$r2_1", "$r2_3")
+    pre_5()
     pre()
-    mrc_hetero("$input_not_c_or_c", "$r3_1", "$r3_3")
+    mrc_hetero_conservative("$input_not_c_or_c", "$r3_1", "$r3_3")
+    pre_5()
     pre()
-    mrc_hetero("$offset_maj3", "$r0_0", "$r0_1")
-    half_rc_short("$r0_2")
-    half_rc_short("$r0_3")
-    half_rc_short("$r0_4")
-    half_rc_short("$r0_5")
-    pre()
-    frac("$r0_0")
-    simra("$r0_0", "$r3_0")
-    half_rc("$output_carry_or_not_carry")
-    half_rc_short("$r1_1")
-    half_rc_short("$r1_2")
+    mrc_hetero_conservative("$offset_maj3", "$r0_0", "$r0_1")
+    half_rc_short_conservative("$r0_2")
+    half_rc_short_conservative("$r0_3")
+    half_rc_short_conservative("$r0_4")
+    half_rc_short_conservative("$r0_5")
+    # pre_5()
+    # pre()
+    pre_all_safe()
+    frac_conservative("$r0_0")
+    simra_conservative("$r0_0", "$r3_0")
+    half_rc_conservative("$output_carry_or_not_carry")
+    half_rc_short_conservative("$r1_1")
+    half_rc_short_conservative("$r1_2")
     if debug:
         read_row(i, "$output_carry_or_not_carry")
+    pre_5()
     pre()
-    frac("$r0_1")
-    simra("$r0_1", "$r3_1")
-    half_rc("$r2_2")
+    frac_conservative("$r0_1")
+    simra_conservative("$r0_1", "$r3_1")
+    half_rc_conservative("$r2_2")
+    pre_5()
     pre()
-    frac("$r0_2")
-    simra("$r0_2", "$r3_2")
-    half_rc("$output_not_sum")
+    frac_conservative("$r0_2")
+    simra_conservative("$r0_2", "$r3_2")
+    half_rc_conservative("$output_not_sum")
     if debug:
         read_row(i, "$output_not_sum")
+    pre_5()
     pre()
-    frac("$r0_3")
-    simra("$r0_3", "$r3_3")
-    half_rc("$output_not_carry_or_carry")
-    half_rc_short("$r1_4")
-    half_rc_short("$r1_5")
+    frac_conservative("$r0_3")
+    simra_conservative("$r0_3", "$r3_3")
+    half_rc_conservative("$output_not_carry_or_carry")
+    half_rc_short_conservative("$r1_4")
+    half_rc_short_conservative("$r1_5")
     if debug:
         read_row(i, "$output_not_carry_or_carry")
+    pre_5()
     pre()
-    frac("$r0_4")
-    simra("$r0_4", "$r3_4")
-    half_rc("$r2_5")
+    frac_conservative("$r0_4")
+    simra_conservative("$r0_4", "$r3_4")
+    half_rc_conservative("$r2_5")
+    pre_5()
     pre()
-    frac("$r0_5")
-    simra("$r0_5", "$r3_5")
-    half_rc("$output_sum")
+    frac_conservative("$r0_5")
+    simra_conservative("$r0_5", "$r3_5")
+    half_rc_conservative("$output_sum")
     if debug:
         read_row(i, "$output_sum")
+    pre_5()
+    pre()
+
+def maj3_only_fa16_conservative__(debug=False):
+    i = 0
+    mrc_hetero_conservative("$input_a", "$r1_0", "$r2_5")
+    pre_5()
+    pre()
+    mrc_hetero_conservative("$input_b_or_not_b", "$r2_0", "$r2_4")
+    pre_5()
+    pre()
+    mrc_hetero_conservative("$input_not_a", "$r2_2", "$r1_3")
+    pre_5()
+    pre()
+    mrc_hetero_conservative("$input_not_b_or_b", "$r2_1", "$r2_3")
+    pre_5()
+    pre()
+    mrc_hetero_conservative("$input_not_c_or_c", "$r1_1", "$r3_3")
+    pre_5()
+    pre()
+    mrc_hetero_conservative("$offset_maj3", "$r0_0", "$r0_1")
+    half_rc_short_conservative("$r0_2")
+    half_rc_short_conservative("$r0_3")
+    half_rc_short_conservative("$r0_4")
+    half_rc_short_conservative("$r0_5")
+    pre_5()
+    pre()
+    mrc_hetero_conservative("$input_c_or_not_c", "$r1_4", "$r3_0")
+
+    pre_all_safe()
+    frac_conservative("$r0_0")
+    simra_conservative("$r0_0", "$r3_0")
+    half_rc_conservative("$output_carry_or_not_carry")
+
+    half_rc_short_conservative("$r1_2")
+    half_rc_short_conservative("$r3_1")
+    pre_all_safe()
+    frac_conservative("$r0_1")
+    simra_conservative("$r0_1", "$r3_1")
+    half_rc_conservative("$r3_2")
+    pre_all_safe()
+    frac_conservative("$r0_2")
+    simra_conservative("$r0_2", "$r3_2")
+    half_rc_conservative("$output_not_sum")
+
+    pre_5()
+    pre()
+    act_16("$r3_3")
+
+    pre_all_safe()
+    frac_conservative("$r0_3")
+    simra_conservative("$r0_3", "$r3_3")
+    half_rc_conservative("$output_not_carry_or_carry")
+
+    half_rc_short_conservative("$r1_5")
+    half_rc_short_conservative("$r3_4")
+    pre_all_safe()
+    frac_conservative("$r0_4")
+    simra_conservative("$r0_4", "$r3_4")
+    half_rc_conservative("$r3_5")
+    pre_all_safe()
+    frac_conservative("$r0_5")
+    simra_conservative("$r0_5", "$r3_5")
+    half_rc_conservative("$output_sum")
+
+def maj3_only_fa16_conservative_():
+    # rc_conservative("$offset_maj3", "$r0_0")
+    # rc_conservative("$input_a", "$r1_0")
+    # rc_conservative("$input_b_or_not_b", "$r2_0")
+    # rc_conservative("$input_c_or_not_c", "$r3_0")
+
+    # for _ in range(2):
+    #     rc_conservative("$input_a", "$input_not_b_or_b")
+    mrc_hetero_conservative("$input_a", "$r1_3", "$r3_5")
+    pre_5()
+    pre()
+    mrc_hetero_conservative("$input_b_or_not_b", "$r2_3", "$r2_4")
+    pre_5()
+    pre()
+    mrc_hetero_conservative("$input_c_or_not_c", "$r3_3", "$r3_4")
+    pre_5()
+    pre()
+    mrc_hetero_conservative("$input_not_a", "$r3_2", "$r1_0")
+    pre_5()
+    pre()
+    mrc_hetero_conservative("$input_not_b_or_b", "$r2_1", "$r2_0")
+    pre_5()
+    pre()
+    mrc_hetero_conservative("$input_not_c_or_c", "$r3_1", "$r3_0")
+    pre_5()
+    pre()
+    mrc_hetero_conservative("$offset_maj3", "$r0_3", "$r0_1")
+    half_rc_short_conservative("$r0_2")
+    half_rc_short_conservative("$r0_0")
+    half_rc_short_conservative("$r0_4")
+    half_rc_short_conservative("$r0_5")
+    # for i in range(16):
+    #     act_row(i, "$r0_0")
+        # act_row(i, "$r1_0")
+        # act_row(i, "$r2_0")
+        # act_row(i, "$r3_0")
+    # for i in range(16*135*4*4):
+    #     print_cmd("NOP")
+    pre_all_safe()
+    frac_conservative("$r0_3")
+    pre_all_safe()
+    frac_conservative("$r0_3")
+    simra_conservative("$r0_3", "$r3_3")
+    half_rc_conservative("$output_carry_or_not_carry")
+    half_rc_short_conservative("$r1_1")
+    half_rc_short_conservative("$r1_2")
+    # pre_all_safe()
+    # frac_conservative("$r0_3")
+    # pre_all_safe()
+    # frac_conservative("$r0_3")
+    # simra_conservative("$r0_3", "$r3_3")
+    # half_rc_conservative("$output_not_carry_or_carry")
+    # half_rc_short_conservative("$r1_4")
+    # half_rc_short_conservative("$r1_5")
+    pre_5()
     pre()
 
 # old_fa16()
 # new_fa16(3)
-maj3_only_fa16()
+maj3_only_fa16_conservative__()
+
+
+def maj3_precision_test(unrelated_rcs=0, nops=False, do_act_row=False):
+    rc_conservative("$input_a", "$r1_0")
+    if unrelated_rcs >= 1:
+        rc_conservative("$input_a", "$input_not_b_or_b")
+    if unrelated_rcs >= 2:
+        rc_conservative("$input_not_b_or_b", "$input_not_c_or_c")
+    if unrelated_rcs >= 3:
+        rc_conservative("$input_not_c_or_c", "$output_not_carry_or_carry")
+    if unrelated_rcs >= 4:
+        rc_conservative("$input_b_or_not_b", "$input_not_b_or_b")
+    if unrelated_rcs >= 5:
+        rc_conservative("$input_not_b_or_b", "$input_not_c_or_c")
+    if unrelated_rcs >= 6:
+        rc_conservative("$input_not_c_or_c", "$output_not_carry_or_carry")
+    rc_conservative("$input_b_or_not_b", "$r2_0")
+    rc_conservative("$offset_maj3", "$r0_0")
+    rc_conservative("$input_c_or_not_c", "$r3_0")
+    if do_act_row:
+        for i in range(16):
+            act_row(i, "$r1_0")
+    if nops:
+        for _ in range(10*16):
+            print_cmd("NOP")
+    pre_all_safe()
+    frac_conservative("$r0_0")
+    simra_conservative("$r0_0", "$r3_0")
+    # measure this row
+    half_rc_conservative("$output_carry_or_not_carry")
+    pre_5()
+    pre()
+
+# maj3_precision_test(unrelated_rcs=0)
+# maj3_precision_test(unrelated_rcs=1)
+# maj3_precision_test(unrelated_rcs=2)
+# maj3_precision_test(unrelated_rcs=6)
+# maj3_precision_test(unrelated_rcs=4)
+
+# maj3_precision_test(unrelated_rcs=0, do_act_row=True)
+# maj3_precision_test(unrelated_rcs=1, do_act_row=True)
+# maj3_precision_test(unrelated_rcs=2, do_act_row=True)
+# maj3_precision_test(unrelated_rcs=3, do_act_row=True)
+# maj3_precision_test(unrelated_rcs=4, do_act_row=True)
+
+def maj3_normal():
+    rc_conservative("$offset_maj3", "$r0_0")
+    rc_conservative("$input_a", "$r1_0")
+    rc_conservative("$input_b_or_not_b", "$r2_0")
+    rc_conservative("$input_c_or_not_c", "$r3_0")
+    pre_all_safe()
+    frac_conservative("$r0_0")
+    simra_conservative("$r0_0", "$r3_0")
+    # measure this row
+    half_rc_conservative("$output_carry_or_not_carry")
+    pre_5()
+    pre()
+
+# maj3_normal()

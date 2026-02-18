@@ -1,0 +1,37 @@
+NOP : NOP : NOP : NOP
+NOP : NOP : NOP : NOP
+PRE(ALL) : NOP : NOP : NOP
+NOP : NOP : NOP : NOP
+NOP : NOP : NOP : NOP
+PRE(9) : ACT(0, $src) : NOP : NOP
+PRE(14) : ACT(5, $src) : NOP : NOP
+PRE(3) : ACT(10, $src) : NOP : NOP
+PRE(8) : ACT(15, $src) : NOP : NOP
+PRE(13) : ACT(4, $src) : NOP : NOP
+PRE(2) : ACT(9, $src) : NOP : NOP
+PRE(7) : ACT(14, $src) : NOP : NOP
+PRE(12) : ACT(3, $src) : NOP : NOP
+PRE(1) : ACT(8, $src) : NOP : NOP
+PRE(6) : ACT(13, $src) : NOP : NOP
+PRE(11) : ACT(2, $src) : NOP : NOP
+NOP : ACT(7, $src) : NOP : NOP
+NOP : ACT(12, $src) : NOP : NOP
+NOP : ACT(1, $src) : NOP : NOP
+NOP : ACT(6, $src) : NOP : NOP
+!PRE(0) : !ACT(11, $src) : !NOP : !NOP
+!PRE(5) : !ACT(0, $dst) : !NOP : !NOP
+!PRE(10) : !ACT(5, $dst) : !NOP : !NOP
+!PRE(15) : !ACT(10, $dst) : !NOP : !NOP
+!PRE(4) : !ACT(15, $dst) : !NOP : !NOP
+!PRE(9) : !ACT(4, $dst) : !NOP : !NOP
+!PRE(14) : !ACT(9, $dst) : !NOP : !NOP
+!PRE(3) : !ACT(14, $dst) : !NOP : !NOP
+!PRE(8) : !ACT(3, $dst) : !NOP : !NOP
+!PRE(13) : !ACT(8, $dst) : !NOP : !NOP
+!PRE(2) : !ACT(13, $dst) : !NOP : !NOP
+!PRE(7) : !ACT(2, $dst) : !NOP : !NOP
+!PRE(12) : !ACT(7, $dst) : !NOP : !NOP
+!PRE(1) : !ACT(12, $dst) : !NOP : !NOP
+!PRE(6) : !ACT(1, $dst) : !NOP : !NOP
+!PRE(11) : !ACT(6, $dst) : !NOP : !NOP
+!NOP : !ACT(11, $dst) : !NOP : !NOP
