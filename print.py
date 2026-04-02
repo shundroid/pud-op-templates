@@ -228,9 +228,9 @@ def maj3_only_fa16_conservative(debug=False):
     half_rc_short_conservative("$r0_3")
     half_rc_short_conservative("$r0_4")
     half_rc_short_conservative("$r0_5")
-    # pre_5()
-    # pre()
-    pre_all_safe()
+    pre_5()
+    pre()
+    # pre_all_safe()
     frac_conservative("$r0_0")
     simra_conservative("$r0_0", "$r3_0")
     half_rc_conservative("$output_carry_or_not_carry")
@@ -274,7 +274,7 @@ def maj3_only_fa16_conservative(debug=False):
     pre_5()
     pre()
 
-def maj3_only_fa16_conservative__(debug=False):
+def maj3_only_fa16_conservative_accurate(debug=False):
     i = 0
     mrc_hetero_conservative("$input_a", "$r1_0", "$r2_5")
     pre_5()
@@ -336,6 +336,67 @@ def maj3_only_fa16_conservative__(debug=False):
     simra_conservative("$r0_5", "$r3_5")
     half_rc_conservative("$output_sum")
 
+    pre_5()
+    pre()
+
+def maj3_only_fa16_accurate(debug=False):
+    i = 0
+    mrc_hetero("$input_a", "$r1_0", "$r2_5")
+    pre()
+    mrc_hetero("$input_b_or_not_b", "$r2_0", "$r2_4")
+    pre()
+    mrc_hetero("$input_not_a", "$r2_2", "$r1_3")
+    pre()
+    mrc_hetero("$input_not_b_or_b", "$r2_1", "$r2_3")
+    pre()
+    mrc_hetero("$input_not_c_or_c", "$r1_1", "$r3_3")
+    pre()
+    mrc_hetero("$offset_maj3", "$r0_0", "$r0_1")
+    half_rc_short("$r0_2")
+    half_rc_short("$r0_3")
+    half_rc_short("$r0_4")
+    half_rc_short("$r0_5")
+    pre()
+    mrc_hetero("$input_c_or_not_c", "$r1_4", "$r3_0")
+
+    pre_all_safe()
+    frac_conservative("$r0_0")
+    simra("$r0_0", "$r3_0")
+    half_rc("$output_carry_or_not_carry")
+
+    half_rc_short("$r1_2")
+    half_rc_short("$r3_1")
+    pre_all_safe()
+    frac_conservative("$r0_1")
+    simra("$r0_1", "$r3_1")
+    half_rc("$r3_2")
+    pre_all_safe()
+    frac_conservative("$r0_2")
+    simra("$r0_2", "$r3_2")
+    half_rc("$output_not_sum")
+
+    pre_5()
+    pre()
+    act_16("$r3_3")
+
+    pre_all_safe()
+    frac_conservative("$r0_3")
+    simra("$r0_3", "$r3_3")
+    half_rc("$output_not_carry_or_carry")
+
+    half_rc_short("$r1_5")
+    half_rc_short("$r3_4")
+    pre_all_safe()
+    frac_conservative("$r0_4")
+    simra("$r0_4", "$r3_4")
+    half_rc("$r3_5")
+    pre_all_safe()
+    frac_conservative("$r0_5")
+    simra("$r0_5", "$r3_5")
+    half_rc("$output_sum")
+
+    pre()
+
 def maj3_only_fa16_conservative_():
     # rc_conservative("$offset_maj3", "$r0_0")
     # rc_conservative("$input_a", "$r1_0")
@@ -395,7 +456,7 @@ def maj3_only_fa16_conservative_():
 
 # old_fa16()
 # new_fa16(3)
-maj3_only_fa16_conservative__()
+maj3_only_fa16_accurate()
 
 
 def maj3_precision_test(unrelated_rcs=0, nops=False, do_act_row=False):
